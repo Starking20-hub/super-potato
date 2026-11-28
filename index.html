@@ -110,26 +110,7 @@ HTML
 
     <main>
         <section class="hero">
-            <div class="hero" style="text-align: center; padding: 60px 0;">
-    <!-- Tutaj po zalogowaniu pojawi się np. "Witaj, Helena!" -->
-    <h2 id="welcome-title" style="font-size: 46px; margin-bottom: 20px; color: #38bdf8;">Witaj na mojej stronie!</h2>
-    <p id="welcome-desc" style="font-size: 18px; color: #94a3b8; line-height: 1.6; max-width: 600px; margin: 0 auto 30px;">Zaloguj się lub zarejestruj, aby odblokować spersonalizowany panel i przepisy.</p>
-</div>
-
-<!-- Sekcja z ulubionymi przepisami (domyślnie ukryta, pojawia się po zalogowaniu) -->
-<section id="favorites-section" style="display: none; padding: 40px 0; text-align: center;">
-    <h3 style="color: #38bdf8; font-size: 28px; margin-bottom: 20px;">Twoje ulubione przepisy</h3>
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; max-width: 800px; margin: 0 auto;">
-        <div style="background-color: #1e293b; padding: 20px; border-radius: 10px; border: 1px solid #334155;">
-            <h4 style="color: #f8fafc; margin-top: 0;">Ziemniaki po frieslandzku</h4>
-            <p style="color: #94a3b8; font-size: 14px;">Chrupiące i idealnie doprawione.</p>
-        </div>
-        <div style="background-color: #1e293b; padding: 20px; border-radius: 10px; border: 1px solid #334155;">
-            <h4 style="color: #f8fafc; margin-top: 0;">Placki ziemniaczane</h4>
-            <p style="color: #94a3b8; font-size: 14px;">Tradycyjny, najlepszy przepis.</p>
-        </div>
-    </div>
-</section>
+            <h2>Witaj na mojej stronie!</h2>
             <p>To jest moja pierwsza własna strona internetowa uruchomiona całkowicie za darmo dzięki GitHub Pages. Możesz tu zmienić dowolny tekst i kolory.</p>
             <a href="#projekty" class="btn">Zobacz więcej</a>
         </section>
@@ -153,16 +134,23 @@ HTML
     <footer>
         &copy; 2026 SuperZiemniak. Wszelkie prawa zastrzeżone.
     </footer>
-   <!-- Wewnątrz okienka logowania (#login-modal) -->
-<form id="login-form">
-    <label style="display: block; margin-bottom: 6px; color: #94a3b8; font-size: 14px;">Twoje imię lub nazwa</label>
-    <input type="text" id="login-name-input" placeholder="np. Helena" required style="width: 100%; padding: 10px; margin-bottom: 15px; background: #0f172a; border: 1px solid #334155; border-radius: 6px; color: #fff; box-sizing: border-box;">
-    
-    <label style="display: block; margin-bottom: 6px; color: #94a3b8; font-size: 14px;">Hasło</label>
-    <input type="password" placeholder="********" required style="width: 100%; padding: 10px; margin-bottom: 20px; background: #0f172a; border: 1px solid #334155; border-radius: 6px; color: #fff; box-sizing: border-box;">
-    
-    <button type="submit" style="width: 100%; background: #38bdf8; color: #0f172a; padding: 10px; border: none; border-radius: 6px; font-weight: bold; cursor: pointer;">Zaloguj się</button>
-</form>
+    <!-- OKIENKO LOGOWANIA -->
+<div id="login-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); justify-content: center; align-items: center; z-index: 1000;">
+    <div style="background: #1e293b; padding: 30px; border-radius: 12px; border: 1px solid #334155; width: 100%; max-width: 380px; position: relative; color: #f8fafc;">
+        <button id="close-login" style="position: absolute; top: 12px; right: 15px; background: none; border: none; color: #94a3b8; font-size: 20px; cursor: pointer;">&times;</button>
+        <h3 style="color: #38bdf8; margin-top: 0; text-align: center;">Zaloguj się</h3>
+        <form>
+            <label style="display: block; margin-bottom: 6px; color: #94a3b8; font-size: 14px;">E-mail</label>
+            <input type="email" placeholder="twoj@email.com" required style="width: 100%; padding: 10px; margin-bottom: 15px; background: #0f172a; border: 1px solid #334155; border-radius: 6px; color: #fff; box-sizing: border-box;">
+            
+            <label style="display: block; margin-bottom: 6px; color: #94a3b8; font-size: 14px;">Hasło</label>
+            <input type="password" placeholder="********" required style="width: 100%; padding: 10px; margin-bottom: 20px; background: #0f172a; border: 1px solid #334155; border-radius: 6px; color: #fff; box-sizing: border-box;">
+            
+            <button type="submit" style="width: 100%; background: #38bdf8; color: #0f172a; padding: 10px; border: none; border-radius: 6px; font-weight: bold; cursor: pointer;">Zaloguj się</button>
+        </form>
+    </div>
+</div>
+
 <!-- OKIENKO REJESTRACJI -->
 <div id="register-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); justify-content: center; align-items: center; z-index: 1000;">
     <div style="background: #1e293b; padding: 30px; border-radius: 12px; border: 1px solid #334155; width: 100%; max-width: 380px; position: relative; color: #f8fafc;">
@@ -187,32 +175,7 @@ HTML
 </div>
 
 <!-- SKRYPT DO OTWIERANIA I ZAMYKANIA OKIENEK -->
-<script>const loginForm = document.getElementById('login-form');
-const loginModal = document.getElementById('login-modal');
-const welcomeTitle = document.getElementById('welcome-title');
-const welcomeDesc = document.getElementById('welcome-desc');
-const favoritesSection = document.getElementById('favorites-section');
-const openLoginBtn = document.getElementById('open-login');
-
-loginForm.addEventListener('submit', (e) => {
-    e.preventDefault(); // Zatrzymuje domyślne przeładowanie strony
-    
-    // Pobiera imię wpisane przez użytkownika
-    const userName = document.getElementById('login-name-input').value;
-    
-    // Zmienia nagłówek na powitanie z imieniem
-    welcomeTitle.textContent = "Witaj, " + userName + "!";
-    welcomeDesc.textContent = "Cieszymy się, że znowu jesteś z nami. Oto Twoja strefa użytkownika:";
-    
-    // Pokazuje sekcję z ulubionymi przepisami
-    favoritesSection.style.display = 'block';
-    
-    // Zamyka okienko logowania i zmienia przycisk w menu
-    loginModal.style.display = 'none';
-    openLoginBtn.textContent = 'Wyloguj (' + userName + ')';
-    openLoginBtn.style.backgroundColor = '#ef4444';
-    openLoginBtn.style.color = '#ffffff';
-});
+<script>
     const loginModal = document.getElementById('login-modal');
     const registerModal = document.getElementById('register-modal');
 
