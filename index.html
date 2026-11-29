@@ -1,161 +1,58 @@
-HTML
 <!DOCTYPE html>
 <html lang="pl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SuperZiemniak - Strona Główna</title>
+    <title>SuperZiemniak - Domowe obiady</title>
     <style>
-        html {
-            scroll-behavior: smooth;
-        }
+        html { scroll-behavior: smooth; }
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            margin: 0;
-            padding: 0;
-            background-color: #0f172a;
-            color: #f8fafc;
-            display: flex;
-            flex-direction: column;
-            min-height: 100vh;
+            margin: 0; padding: 0;
+            background-color: #0f172a; color: #f8fafc;
+            display: flex; flex-direction: column; min-height: 100vh;
         }
         header {
-            background-color: #1e293b;
-            padding: 18px 40px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px solid #334155;
-            position: sticky;
-            top: 0;
-            z-index: 100;
+            background-color: #1e293b; padding: 18px 40px;
+            display: flex; justify-content: space-between; align-items: center;
+            border-bottom: 1px solid #334155; position: sticky; top: 0; z-index: 100;
         }
-        header h1 {
-            margin: 0;
-            font-size: 24px;
-            color: #38bdf8;
+        header h1 { margin: 0; font-size: 24px; color: #38bdf8; }
+        nav { display: flex; align-items: center; gap: 15px; }
+        .btn {
+            background-color: #38bdf8; color: #0f172a; border: none;
+            padding: 8px 16px; border-radius: 6px; font-weight: bold; cursor: pointer;
         }
-        nav {
-            display: flex;
-            align-items: center;
-            gap: 20px;
-        }
-        nav a {
-            color: #cbd5e1;
-            text-decoration: none;
-            font-weight: 500;
-        }
-        nav a:hover {
-            color: #38bdf8;
-        }
-        .btn-login {
-            background-color: #38bdf8;
-            color: #0f172a;
-            border: none;
-            padding: 8px 16px;
-            border-radius: 6px;
-            font-weight: bold;
-            cursor: pointer;
-        }
-        .btn-register {
-            background-color: #0284c7;
-            color: #ffffff;
-            border: none;
-            padding: 8px 16px;
-            border-radius: 6px;
-            font-weight: bold;
-            cursor: pointer;
-        }
-        main {
-            flex: 1;
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 40px 20px;
-        }
-        .hero {
-            text-align: center;
-            padding: 60px 0;
-        }
-        .hero h2 {
-            font-size: 46px;
-            margin-bottom: 20px;
-            color: #38bdf8;
-        }
-        .hero p {
-            font-size: 18px;
-            color: #94a3b8;
-            line-height: 1.6;
-            max-width: 600px;
-            margin: 0 auto 30px;
-        }
-        section {
-            padding: 40px 0;
-            border-top: 1px solid #1e293b;
-        }
-        .cards {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 20px;
-        }
-        .card {
-            background-color: #1e293b;
-            padding: 25px;
-            border-radius: 12px;
-            border: 1px solid #334155;
-        }
-        .card h3, .card h4 {
-            margin-top: 0;
-            color: #38bdf8;
-        }
+        .btn-reg { background-color: #0284c7; color: #ffffff; }
+        .btn-google { background-color: #ffffff; color: #1e293b; display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; padding: 10px; margin-top: 10px; font-weight: bold; border-radius: 6px; border: none; cursor: pointer; }
+        .btn-logout { background-color: #ef4444; color: #ffffff; display: none; }
+        main { flex: 1; max-width: 900px; margin: 0 auto; padding: 40px 20px; }
+        .hero { text-align: center; padding: 60px 0; }
+        .hero h2 { font-size: 46px; margin-bottom: 20px; color: #38bdf8; }
+        .hero p { font-size: 18px; color: #94a3b8; line-height: 1.6; max-width: 600px; margin: 0 auto 30px; }
+        .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+        .card { background-color: #1e293b; padding: 25px; border-radius: 12px; border: 1px solid #334155; }
+        .card h3, .card h4 { margin-top: 0; color: #38bdf8; }
         .modal-overlay {
-            display: none;
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0, 0, 0, 0.75);
-            justify-content: center;
-            align-items: center;
-            z-index: 1000;
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.75); justify-content: center; align-items: center; z-index: 1000;
         }
         .modal {
-            background: #1e293b;
-            padding: 30px;
-            border-radius: 12px;
-            border: 1px solid #334155;
-            width: 90%;
-            max-width: 380px;
-            position: relative;
-            color: #f8fafc;
+            background: #1e293b; padding: 30px; border-radius: 12px;
+            border: 1px solid #334155; width: 90%; max-width: 380px; position: relative; color: #f8fafc;
         }
         .close-btn {
-            position: absolute;
-            top: 12px; right: 15px;
-            background: none; border: none;
-            color: #94a3b8; font-size: 22px;
-            cursor: pointer;
+            position: absolute; top: 12px; right: 15px; background: none; border: none;
+            color: #94a3b8; font-size: 22px; cursor: pointer;
         }
-        .modal label {
-            display: block;
-            margin-bottom: 6px;
-            color: #94a3b8;
-            font-size: 14px;
-        }
+        .modal label { display: block; margin-bottom: 6px; color: #94a3b8; font-size: 14px; }
         .modal input {
-            width: 100%;
-            padding: 10px;
-            margin-bottom: 15px;
-            background: #0f172a;
-            border: 1px solid #334155;
-            border-radius: 6px;
-            color: #fff;
-            box-sizing: border-box;
+            width: 100%; padding: 10px; margin-bottom: 15px; background: #0f172a;
+            border: 1px solid #334155; border-radius: 6px; color: #fff; box-sizing: border-box;
         }
-        footer {
-            background-color: #1e293b;
-            text-align: center;
-            padding: 20px;
-            color: #64748b;
-            border-top: 1px solid #334155;
-        }
+        .error-msg { color: #ef4444; font-size: 13px; margin-bottom: 10px; display: none; }
+        .separator { text-align: center; margin: 15px 0; color: #64748b; font-size: 14px; }
+        footer { background-color: #1e293b; text-align: center; padding: 20px; color: #64748b; border-top: 1px solid #334155; }
     </style>
 </head>
 <body>
@@ -163,58 +60,34 @@ HTML
     <header>
         <h1>SuperZiemniak</h1>
         <nav>
-            <a href="#o-mnie">O mnie</a>
-            <a href="#projekty">Projekty</a>
-            <button id="open-login" class="btn-login">Zaloguj się</button>
-            <button id="open-register" class="btn-register">Zarejestruj się</button>
+            <span id="user-display" style="color: #38bdf8; font-weight: 500; display: none;"></span>
+            <button id="open-login" class="btn">Zaloguj się</button>
+            <button id="open-register" class="btn btn-reg">Zarejestruj się</button>
+            <button id="logout-btn" class="btn btn-logout">Wyloguj</button>
         </nav>
     </header>
 
     <main>
         <div class="hero">
-            <h2 id="welcome-title">Witaj na mojej stronie!</h2>
-            <p id="welcome-desc">Zaloguj się lub zarejestruj, aby odblokować swój profil i ulubione przepisy.</p>
+            <h2 id="welcome-title">Witaj w strefie domowych obiadów!</h2>
+            <p id="welcome-desc">Załóż konto, zaloguj się tradycyjnie lub przez Google, aby odblokować swoje ulubione przepisy.</p>
         </div>
 
-        <!-- SEKCJA ULUBIONYCH PRZEPISÓW (UKRYTA DO MOMENTU LOGOWANIA) -->
-        <section id="favorites-section" style="display: none;">
-            <h3 style="color: #38bdf8; font-size: 28px; text-align: center; margin-bottom: 25px;">Twoje ulubione przepisy</h3>
+        <!-- SEKCJA ULUBIONYCH PRZEPISÓW (UKRYTA DO MOMENTU ZALOGOWANIA) -->
+        <section id="favorites-section" style="display: none; padding: 20px 0;">
+            <h3 style="color: #38bdf8; font-size: 28px; text-align: center; margin-bottom: 25px;">Twoje ulubione przepisy obiadowe</h3>
             <div class="cards">
                 <div class="card">
-                    <h4>Ziemniaki po frieslandzku</h4>
-                    <p>Chrupiące i idealnie doprawione prosto z piekarnika.</p>
+                    <h4>Schabowy z ziemniakami</h4>
+                    <p>Klasyczny, tradycyjny kotlet z puree i mizerią.</p>
                 </div>
                 <div class="card">
                     <h4>Placki ziemniaczane</h4>
-                    <p>Tradycyjny, chrupiący przepis na każdą okazję.</p>
+                    <p>Chrupiące placki podawane na słono lub słodko.</p>
                 </div>
                 <div class="card">
-                    <h4>Frytki belgijskie</h4>
-                    <p>Smażone dwa razy dla idealnej chrupkości.</p>
-                </div>
-            </div>
-        </section>
-
-        <section id="o-mnie">
-            <h2 style="text-align: center;">O mnie</h2>
-            <div class="cards">
-                <div class="card">
-                    <h3>Kim jestem?</h3>
-                    <p>Tworzę własne strony internetowe na GitHubie i rozwijam swoje projekty.</p>
-                </div>
-                <div class="card">
-                    <h3>Moje hobby</h3>
-                    <p>Interesuję się technologią, grami i gotowaniem.</p>
-                </div>
-            </div>
-        </section>
-
-        <section id="projekty">
-            <h2 style="text-align: center;">Projekty</h2>
-            <div class="cards">
-                <div class="card">
-                    <h3>Ta strona</h3>
-                    <p>Moja pierwsza interaktywna strona z systemem logowania i rejestracji.</p>
+                    <h4>Domowy rosół</h4>
+                    <p>Aromatyczny bulion z makaronem i świeżą pietruszką.</p>
                 </div>
             </div>
         </section>
@@ -223,42 +96,35 @@ HTML
     <!-- OKIENKO LOGOWANIA -->
     <div id="login-modal" class="modal-overlay">
         <div class="modal">
-            <button id="close-login" class="close-btn">&times;</button>
+            <button class="close-btn" onclick="closeModals()">&times;</button>
             <h3 style="color: #38bdf8; margin-top: 0; text-align: center;">Zaloguj się</h3>
+            <p id="login-error" class="error-msg"></p>
+            
             <form id="login-form">
-                <label>Twoje imię (np.Asia)</label>
-                <input type="text" id="login-name-input" placeholder="Wpisz swoje imię" required>
-                
                 <label>E-mail</label>
-                <input type="email" placeholder="twoj@email.com" required>
-                
+                <input type="email" id="login-email" placeholder="twoj@email.com" required>
                 <label>Hasło</label>
-                <input type="password" placeholder="********" required>
-                
-                <button type="submit" class="btn-login" style="width: 100%; padding: 12px;">Zaloguj się</button>
+                <input type="password" id="login-password" placeholder="********" required>
+                <button type="submit" class="btn" style="width: 100%; padding: 12px;">Zaloguj się e-mailem</button>
             </form>
+
+            <div class="separator">lub</div>
+            <button id="google-login-btn" class="btn-google">Zaloguj przez Google</button>
         </div>
     </div>
 
     <!-- OKIENKO REJESTRACJI -->
     <div id="register-modal" class="modal-overlay">
         <div class="modal">
-            <button id="close-register" class="close-btn">&times;</button>
+            <button class="close-btn" onclick="closeModals()">&times;</button>
             <h3 style="color: #38bdf8; margin-top: 0; text-align: center;">Utwórz konto</h3>
+            <p id="reg-error" class="error-msg"></p>
             <form id="register-form">
-                <label>Imię</label>
-                <input type="text" id="reg-name-input" placeholder="Twoje imię" required>
-                
-                <label>Nazwa użytkownika</label>
-                <input type="text" placeholder="np. ZiemniaczanyKról" required>
-
                 <label>E-mail</label>
-                <input type="email" placeholder="twoj@email.com" required>
-                
-                <label>Hasło</label>
-                <input type="password" placeholder="********" required>
-                
-                <button type="submit" class="btn-register" style="width: 100%; padding: 12px;">Zarejestruj się</button>
+                <input type="email" id="reg-email" placeholder="twoj@email.com" required>
+                <label>Hasło (min. 6 znaków)</label>
+                <input type="password" id="reg-password" placeholder="********" required>
+                <button type="submit" class="btn btn-reg" style="width: 100%; padding: 12px;">Zarejestruj się</button>
             </form>
         </div>
     </div>
@@ -267,81 +133,109 @@ HTML
         &copy; 2026 SuperZiemniak. Wszelkie prawa zastrzeżone.
     </footer>
 
-    <!-- JEDEN WSPÓLNY SKRYPT NA SAMYM DOLE STRONY -->
-    <script>
+    <!-- SKRYPTY FIREBASE -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+
+        const firebaseConfig = {
+          apiKey: "AIzaSyCiR_JzE7oP37NC5ghG0ZKGTF7EU8iyT2k",
+          authDomain: "superziemniak-30a50.firebaseapp.com",
+          projectId: "superziemniak-30a50",
+          storageBucket: "superziemniak-30a50.firebasestorage.app",
+          messagingSenderId: "226082038107",
+          appId: "1:226082038107:web:ed98ceeebd5cd86b2b3a7e",
+          measurementId: "G-TDSZZ5TG0N"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const googleProvider = new GoogleAuthProvider();
+
         const loginModal = document.getElementById('login-modal');
         const registerModal = document.getElementById('register-modal');
         const openLoginBtn = document.getElementById('open-login');
         const openRegisterBtn = document.getElementById('open-register');
-        const closeLoginBtn = document.getElementById('close-login');
-        const closeRegisterBtn = document.getElementById('close-register');
-
-        const loginForm = document.getElementById('login-form');
-        const registerForm = document.getElementById('register-form');
+        const logoutBtn = document.getElementById('logout-btn');
+        const googleLoginBtn = document.getElementById('google-login-btn');
+        const userDisplay = document.getElementById('user-display');
+        
         const welcomeTitle = document.getElementById('welcome-title');
         const welcomeDesc = document.getElementById('welcome-desc');
         const favoritesSection = document.getElementById('favorites-section');
 
-        let isLoggedIn = false;
+        const loginForm = document.getElementById('login-form');
+        const registerForm = document.getElementById('register-form');
+        const loginError = document.getElementById('login-error');
+        const regError = document.getElementById('reg-error');
 
-        // Otwieranie i zamykanie okienek
-        openLoginBtn.addEventListener('click', () => {
-            if (isLoggedIn) {
-                // Wylogowanie
-                isLoggedIn = false;
-                welcomeTitle.textContent = "Witaj na mojej stronie!";
-                welcomeDesc.textContent = "Zaloguj się lub zarejestruj, aby odblokować swój profil i ulubione przepisy.";
-                favoritesSection.style.display = 'none';
-                openLoginBtn.textContent = 'Zaloguj się';
-                openLoginBtn.style.backgroundColor = '#38bdf8';
-                openLoginBtn.style.color = '#0f172a';
-                openRegisterBtn.style.display = 'inline-block';
-            } else {
-                loginModal.style.display = 'flex';
-            }
-        });
+        openLoginBtn.addEventListener('click', () => { loginModal.style.display = 'flex'; loginError.style.display = 'none'; });
+        openRegisterBtn.addEventListener('click', () => { registerModal.style.display = 'flex'; regError.style.display = 'none'; });
 
-        openRegisterBtn.addEventListener('click', () => {
-            registerModal.style.display = 'flex';
-        });
-
-        closeLoginBtn.addEventListener('click', () => { loginModal.style.display = 'none'; });
-        closeRegisterBtn.addEventListener('click', () => { registerModal.style.display = 'none'; });
-
-        window.addEventListener('click', (e) => {
-            if (e.target === loginModal) loginModal.style.display = 'none';
-            if (e.target === registerModal) registerModal.style.display = 'none';
-        });
-
-        // Funkcja logująca użytkownika na stronie
-        function zalogujUzytkownika(imie) {
-            isLoggedIn = true;
-            welcomeTitle.textContent = "Witaj, " + imie + "!";
-            welcomeDesc.textContent = "Cieszymy się, że jesteś z nami. Poniżej znajdziesz swoje ulubione przepisy:";
-            favoritesSection.style.display = 'block';
-            
-            openLoginBtn.textContent = 'Wyloguj (' + imie + ')';
-            openLoginBtn.style.backgroundColor = '#ef4444';
-            openLoginBtn.style.color = '#ffffff';
-            openRegisterBtn.style.display = 'none';
+        window.closeModals = function() {
+            loginModal.style.display = 'none';
+            registerModal.style.display = 'none';
         }
 
-        // Zatwierdzenie logowania
-        loginForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-            const userName = document.getElementById('login-name-input').value;
-            zalogujUzytkownika(userName);
-            loginModal.style.display = 'none';
-            loginForm.reset();
-        });
-
-        // Zatwierdzenie rejestracji (od razu loguje nowego użytkownika)
         registerForm.addEventListener('submit', (e) => {
             e.preventDefault();
-            const userName = document.getElementById('reg-name-input').value;
-            zalogujUzytkownika(userName);
-            registerModal.style.display = 'none';
-            registerForm.reset();
+            const email = document.getElementById('reg-email').value;
+            const password = document.getElementById('reg-password').value;
+
+            createUserWithEmailAndPassword(auth, email, password)
+                .then(() => { closeModals(); registerForm.reset(); })
+                .catch((error) => {
+                    regError.textContent = "Błąd rejestracji: " + error.message;
+                    regError.style.display = 'block';
+                });
+        });
+
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+
+            signInWithEmailAndPassword(auth, email, password)
+                .then(() => { closeModals(); loginForm.reset(); })
+                .catch((error) => {
+                    loginError.textContent = "Błąd: Nieprawidłowy e-mail lub hasło.";
+                    loginError.style.display = 'block';
+                });
+        });
+
+        // Logowanie przez Google
+        googleLoginBtn.addEventListener('click', () => {
+            signInWithPopup(auth, googleProvider)
+                .then(() => { closeModals(); })
+                .catch((error) => {
+                    loginError.textContent = "Błąd logowania przez Google: " + error.message;
+                    loginError.style.display = 'block';
+                });
+        });
+
+        logoutBtn.addEventListener('click', () => { signOut(auth); });
+
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                openLoginBtn.style.display = 'none';
+                openRegisterBtn.style.display = 'none';
+                logoutBtn.style.display = 'inline-block';
+                userDisplay.textContent = user.email;
+                userDisplay.style.display = 'inline';
+
+                welcomeTitle.textContent = "Witaj, " + (user.displayName || user.email.split('@')[0]) + "!";
+                welcomeDesc.textContent = "Jesteś pomyślnie zalogowany. Oto Twoje ulubione domowe obiady:";
+                favoritesSection.style.display = 'block';
+            } else {
+                openLoginBtn.style.display = 'inline-block';
+                openRegisterBtn.style.display = 'inline-block';
+                logoutBtn.style.display = 'none';
+                userDisplay.style.display = 'none';
+
+                welcomeTitle.textContent = "Witaj w strefie domowych obiadów!";
+                welcomeDesc.textContent = "Załóż konto, zaloguj się tradycyjnie lub przez Google, aby odblokować swoje ulubione przepisy.";
+                favoritesSection.style.display = 'none';
+            }
         });
     </script>
 
